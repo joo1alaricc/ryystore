@@ -1,0 +1,41 @@
+const dashboardTitles: Record<string, string> = {
+  "/dashboard": "Home",
+  "/dashboard/products": "Products",
+  "/dashboard/categories": "Categories",
+  "/dashboard/orders": "Orders",
+  "/dashboard/subscriptions": "Subscriptions",
+  "/dashboard/customers": "Customers",
+  "/dashboard/discounts": "Discounts",
+  "/dashboard/licenses": "Licenses",
+  "/dashboard/email/campaigns": "Campaigns",
+  "/dashboard/email/subscribers": "Subscribers",
+  "/dashboard/affiliates": "Affiliate overview",
+  "/dashboard/affiliates/clicks": "Affiliate clicks",
+  "/dashboard/affiliates/referrals": "Affiliate referrals",
+  "/dashboard/affiliates/payouts": "Affiliate payouts",
+  "/dashboard/analytics": "Analytics",
+  "/dashboard/settings/payments": "Payments",
+  "/dashboard/settings/tax": "Tax",
+  "/dashboard/settings/redirects": "Redirects",
+  "/dashboard/settings/github": "GitHub",
+  "/dashboard/setup": "Setup",
+  "/dashboard/settings": "General settings",
+  "/dashboard/settings/api-keys": "API keys",
+  "/dashboard/settings/webhooks": "Webhooks",
+  "/dashboard/settings/webhooks/new": "Create webhook",
+  "/dashboard/settings/about": "About RYY STORE",
+  "/dashboard/settings/store": "Store",
+  "/dashboard/pages": "Pages"
+};
+
+export function getDashboardTopbarTitle(pathname: string): string {
+  if (pathname === "/dashboard/products/new") return "New product";
+  if (pathname.startsWith("/dashboard/products/")) return "Edit product";
+  if (
+    pathname.startsWith("/dashboard/settings/webhooks/") &&
+    pathname !== "/dashboard/settings/webhooks/new"
+  ) {
+    return "Edit webhook";
+  }
+  return dashboardTitles[pathname] ?? "Dashboard";
+}

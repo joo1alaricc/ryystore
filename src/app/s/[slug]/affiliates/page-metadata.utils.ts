@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import {
+  buildPublicPageMetadata,
+  getStoreSocialImagePath,
+} from "@/lib/public-page-metadata";
+import { getPrimaryStore, getStoreBySlug } from "@/lib/stores";
+import { getStorefrontBasePath } from "@/lib/storefront-paths";
+import { getAffiliateCommissionSummary } from "./affiliate-program.utils";
+import type { AffiliateProgramPageProps } from "./page.types";
+
+export async function generateAffiliateProgramMetadata({
+  params,
+}: AffiliateProgramPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  return buildAffiliateProgramMetadata(slug);
+}
+
+export async function buildAffiliateProgramMetadata(
+  slug: string,
+): Promise<Metadata> {
+  const [store, primaryStore] = await Promise.all([
+    getStoreBySlug(slug),
+    getPrimaryStore(),
+  ]);
+  if (!store?.affiliatesEnabled) {
+    return {
+      title: "Affiliate program not found",
+      robots: { index: false, follow: false },
+    };
+  }
+  const description = `Join the ${store.name} affiliate program. ${getAffiliateCommissionSummary(store)}`;
+
+  return buildPublicPageMetadata({
+    title: `Join the ${store.name} Affiliate Program`,
+    description,
+    canonicalPath: `${getStorefrontBasePath(store, primaryStore)}/affiliates`,
+    siteName: store.name,
+    imageUrl: getStoreSocialImagePath(slug),
+    imageAlt: `${store.name} affiliate program`,
+    keywords: [
+      `${store.name} affiliate program`,
+      `${store.name} affiliates`,
+      "affiliate program",
+      "earn commission",
+      "product affiliate program",
+    ],
+  });
+}
